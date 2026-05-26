@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Roadmap — Feedbase</title>
+  <meta name="description" content="See what we're working on, what's planned, and what's shipped.">
+  <link rel="stylesheet" href="/style.css">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='8' fill='%230c1222'/><text x='16' y='22' text-anchor='middle' fill='%23f59e0b' font-size='18' font-weight='800' font-family='Outfit'>F</text></svg>">
+</head>
+<body>
+  <div class="page-wrapper">
+    <!-- Header -->
+    <header class="site-header">
+      <div class="header-inner">
+        <div class="header-left">
+          <a href="/" class="logo">
+            <span class="logo-icon">F</span>
+            Feedbase
+          </a>
+          <button class="mobile-toggle" id="mobileToggle" aria-label="Toggle navigation">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+          </button>
+          <nav class="nav-links" id="mainNav">
+            <a href="/">Board</a>
+            <a href="/roadmap.html" class="active">Roadmap</a>
+            <a href="/pricing.html">Pricing</a>
+          </nav>
+        </div>
+        <div class="header-right">
+          <a href="/login.html" class="btn btn-ghost">Sign in</a>
+          <a href="/login.html" class="btn btn-primary btn-sm">Get started</a>
+        </div>
+      </div>
+    </header>
+
+    <main>
+      <section class="roadmap-page">
+        <div class="container">
+          <div class="roadmap-header">
+            <h1>Roadmap</h1>
+            <p>See what we're building, what's coming next, and what we've shipped.</p>
+          </div>
+
+          <div class="roadmap-columns" id="roadmapColumns">
+            <div class="loading-container" style="grid-column:1/-1">
+              <div class="spinner spinner-lg"></div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="site-footer">
+      <div class="footer-inner">
+        <span class="footer-copy">&copy; 2026 Feedbase. All rights reserved.</span>
+        <div class="footer-links">
+          <a href="/pricing.html">Pricing</a>
+          <a href="/roadmap.html">Roadmap</a>
+          <a href="/login.html">Sign in</a>
+        </div>
+      </div>
+    </footer>
+  </div>
+
+  <script src="/js/roadmap.js"></script>
+</body>
+</html>

@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Feedbase — Customer Feedback, Simplified</title>
+  <meta name="description" content="Collect, prioritize, and act on customer feedback. One flat price, unlimited everything.">
+  <link rel="stylesheet" href="/style.css">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='8' fill='%230c1222'/><text x='16' y='22' text-anchor='middle' fill='%23f59e0b' font-size='18' font-weight='800' font-family='Outfit'>F</text></svg>">
+</head>
+<body>
+  <div class="page-wrapper">
+    <!-- Header -->
+    <header class="site-header">
+      <div class="header-inner">
+        <div class="header-left">
+          <a href="/" class="logo">
+            <span class="logo-icon">F</span>
+            Feedbase
+          </a>
+          <button class="mobile-toggle" id="mobileToggle" aria-label="Toggle navigation">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+          </button>
+          <nav class="nav-links" id="mainNav">
+            <a href="/" class="active">Board</a>
+            <a href="/roadmap.html">Roadmap</a>
+            <a href="/pricing.html">Pricing</a>
+          </nav>
+        </div>
+        <div class="header-right" id="headerRight">
+          <a href="/login.html" class="btn btn-ghost" id="loginBtn">Sign in</a>
+          <a href="/login.html" class="btn btn-primary btn-sm" id="getStartedBtn">Get started</a>
+        </div>
+      </div>
+    </header>
+
+    <main>
+      <!-- Hero -->
+      <section class="hero">
+        <div class="hero-label">&#9733; Now in public beta</div>
+        <h1>Shape the future of <span class="highlight">your product</span></h1>
+        <p>Feedbase makes it dead simple to collect, organize, and act on customer feedback. One flat price. Unlimited everything.</p>
+        <div class="hero-actions">
+          <button class="btn btn-primary btn-lg" id="heroSubmitBtn">Submit feedback</button>
+          <a href="/roadmap.html" class="btn btn-outline btn-lg">View roadmap</a>
+        </div>
+      </section>
+
+      <!-- Feedback Board -->
+      <section class="container">
+        <div class="section-header">
+          <div>
+            <h2 class="section-title">Feedback board</h2>
+            <p class="section-subtitle" id="feedbackCount">Loading feedback...</p>
+          </div>
+          <button class="btn btn-primary" id="submitBtn">+ Submit feedback</button>
+        </div>
+
+        <!-- Filter Bar -->
+        <div class="filter-bar" id="filterBar">
+          <button class="filter-btn active" data-filter="all">All</button>
+          <button class="filter-btn" data-filter="under-review">Under review</button>
+          <button class="filter-btn" data-filter="planned">Planned</button>
+          <button class="filter-btn" data-filter="in-progress">In progress</button>
+          <button class="filter-btn" data-filter="completed">Completed</button>
+        </div>
+
+        <!-- Feedback Grid -->
+        <div class="feedback-grid" id="feedbackGrid">
+          <div class="loading-container">
+            <div class="spinner spinner-lg"></div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="site-footer">
+      <div class="footer-inner">
+        <span class="footer-copy">&copy; 2026 Feedbase. All rights reserved.</span>
+        <div class="footer-links">
+          <a href="/pricing.html">Pricing</a>
+          <a href="/roadmap.html">Roadmap</a>
+          <a href="/login.html">Sign in</a>
+        </div>
+      </div>
+    </footer>
+  </div>
+
+  <!-- Submit Feedback Modal -->
+  <div class="modal-overlay" id="submitModal">
+    <div class="modal">
+      <div class="modal-header">
+        <h3 class="modal-title">Submit feedback</h3>
+        <button class="modal-close" id="modalClose" aria-label="Close">&times;</button>
+      </div>
+      <div class="modal-body">
+        <form id="feedbackForm" novalidate>
+          <div class="form-group">
+            <label class="form-label" for="feedbackTitle">Title</label>
+            <input type="text" class="form-input" id="feedbackTitle" placeholder="A short, descriptive title" required maxlength="120">
+            <p class="form-hint">Summarise your feedback in a few words</p>
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="feedbackDesc">Description</label>
+            <textarea class="form-textarea" id="feedbackDesc" placeholder="Describe your idea in detail. What problem does it solve?" required maxlength="2000"></textarea>
+            <p class="form-hint">Be specific. The more detail, the better.</p>
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="feedbackCategory">Category</label>
+            <select class="form-select" id="feedbackCategory" required>
+              <option value="feature">Feature request</option>
+              <option value="improvement">Improvement</option>
+              <option value="bug">Bug report</option>
+            </select>
+          </div>
+        </form>
+      </div>
+      <div class="modal-footer">
+        <button class="btn btn-ghost" id="modalCancel">Cancel</button>
+        <button class="btn btn-primary" id="modalSubmit" type="submit">Submit feedback</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Container -->
+  <div class="toast-container" id="toastContainer"></div>
+
+  <script src="/js/app.js"></script>
+</body>
+</html>
